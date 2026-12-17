@@ -213,6 +213,22 @@
     }
     .arm.left { left: 43px; transform: rotate(21deg); }
     .arm.right { right: 43px; transform: rotate(-21deg); }
+    .foot {
+      position: absolute;
+      z-index: 7;
+      bottom: 5px;
+      width: 112px;
+      height: 58px;
+      border: 5px solid #77636b;
+      border-radius: 62% 62% 38% 38%;
+      background: linear-gradient(145deg, #fff 20%, #f3eeee);
+      box-shadow:
+        inset 8px 7px 12px rgba(255,255,255,.9),
+        inset -8px -7px 10px rgba(174,154,160,.12),
+        0 8px 8px rgba(117,73,87,.10);
+    }
+    .foot.left { left: 62px; transform: rotate(-5deg); }
+    .foot.right { right: 62px; transform: rotate(5deg); }
 
     .chat-panel {
       width: 100%;
@@ -364,6 +380,8 @@
           <div class="arm right"></div>
           <div class="body"></div>
           <div class="shirt"></div>
+          <div class="foot left"></div>
+          <div class="foot right"></div>
           <div class="head">
             <div class="eye left"></div>
             <div class="eye right"></div>
