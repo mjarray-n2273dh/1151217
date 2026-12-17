@@ -423,6 +423,7 @@
     const messages = document.getElementById("messages");
     const form = document.getElementById("form");
     const input = document.getElementById("input");
+    const conversation = [];
 
     function addMessage(text, kitty = false) {
       const el = document.createElement("div");
@@ -435,12 +436,38 @@
 
     function reply(text) {
       const s = text.toLowerCase();
-      if (/好|hello|hi|哈囉/.test(s)) return "嗨嗨！看到你的訊息我也好開心呀～今天要一起加油！♡";
-      if (/難過|不高興|心情|難受|累/.test(s)) return "抱抱你！不好的事只是一小段路而已，慢慢來也沒關係。我會一直陪著你～";
-      if (/鼓勵|加油|可以嗎/.test(s)) return "你真的很棒喔！別忘了你已經走了很長的路。現在的努力，會變成閃亮的禮物 ✨";
-      if (/謝謝|感謝/.test(s)) return "不用謝啦～能夠陪你聊天，就是我今天最幸福的事！";
-      if (/愛|喜歡/.test(s)) return "呀～你的心意我收到了！給你一個粉紅色的超大抱抱！♡";
-      return "我聽到了：「" + text + "」～謝謝你願意跟我分享。無論如何，我都會為你加油喔！";
+      if (/難過|傷心|難受|沮喪|不高興|憂鬱|好累|心情不好/.test(s)) {
+        return "聽起來，你現在承受了不少心情上的重量，我會先安安靜靜地陪著你。可以試著把這件事放進三個問題裡看看：是什麼讓你最在意？此刻最需要的是休息、傾聽，還是有人陪你想辦法？若願意，你可以只說出最困難的那一小部分，我們慢慢聊。";
+      }
+      if (/焦慮|緊張|害怕|擔心|壓力|焦慮/.test(s)) {
+        return "你會感到緊張或擔心，很可能是因為這件事對你很重要。先別急著想出完美答案：慢慢吸氣、吐氣四次，把注意力放在眼前能控制的一件小事上，例如寫下最壞的情況和下一步可以做什麼。你現在最擔心的是哪一個部分？";
+      }
+      if (/孤單|寂寞|沒有人|沒人懂|沒人理/.test(s)) {
+        return "孤單的感覺很重，我很珍惜你願意把它說出來。你不需要現在就假裝沒事；先試著找一個你覺得安全的人傳一句「我今天不太順，想找你聊聊」，也可以把聊天的具體情境告訴我。是現在找不到人陪，還是過去有些話一直沒有說出口？";
+      }
+      if (/鼓勵|加油|可以嗎|做不到|沒自信/.test(s)) {
+        return "你來問我，我想先肯定你：願意面對困難，本身就是在往前走的一種證明。先把目標縮小到今天能完成的 10 分鐘，再記下你已經做好的部分。你覺得目前卡住的是能力不足、時間不夠，還是害怕失敗？";
+      }
+      if (/好累|累了|撐不住|好辛苦/.test(s)) {
+        return "辛苦了。你不必靠硬撐來證明自己的價值；暫停、補充水分、休息十分鐘，或完成一件最小的事，都值得。我想先確認你現在是身體疲累、情緒耗竭，還是工作或學習壓力太大？";
+      }
+      if (/開心|幸福|高興|順利|成功|完成/.test(s)) {
+        return "這份好心情很值得被好好記住！你願意跟我分享成功時刻，已經讓今天變得更特別了。來，你覺得這次最讓你驕傲的是哪一個地方？是你的努力、運氣，還是身邊人的支持？";
+      }
+      if (/謝謝|感謝/.test(s)) {
+        return "不用客氣，能陪你把話說清楚，我也很有成就感。你願意再多說一點的話，我們可以一起整理剛才的想法，看看下一步哪裡最值得先做。";
+      }
+      if (/愛|喜歡/.test(s)) {
+        return "你的心意我有好好收到！也許現在可以把這份感覺化成一句很暖的話：「我很珍惜和你相處的時光」。你想說的是對我、朋友，還是特別的人呢？我能幫你把想法整理得更自然。";
+      }
+      if (/好|hello|hi|哈囉|嗨/.test(s)) {
+        const previous = conversation.slice(-3).join("／");
+        return "嗨嗨～很高興收到你的問候！" +
+          (previous ? "剛才我們聊過：" + previous + "。如果你願意，我們也可以繼續聊下去。" : "今天過得怎麼樣？是想聊聊最近發生的事、尋求鼓勵，還是想輕鬆聊聊天？");
+      }
+
+      const shortText = text.length > 36 ? text.slice(0, 36) + "..." : text;
+      return "我聽到你說：「" + shortText + "」。這裡看得出來這件事對你有分量；我的理解是，你希望有人真正聽見你的想法，而不是急著給答案。你比較想先把感受說完整，還是一起找下一步可以做什麼？";
     }
 
     form.addEventListener("submit", (event) => {
@@ -448,6 +475,7 @@
       const text = input.value.trim();
       if (!text) return;
       input.value = "";
+      conversation.push(text);
       addMessage(text);
 
       const typing = document.createElement("div");
